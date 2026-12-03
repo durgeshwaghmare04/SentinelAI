@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SentinelAI+ — SOC Dashboard</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ================= LOGIN SCREEN ================= -->
+  <div id="login-screen" class="login-screen" hidden>
+    <div class="login-card">
+      <div class="login-brand">
+        <svg viewBox="0 0 40 40" class="brand-svg" aria-hidden="true">
+          <polygon points="20,3 35,10 35,22 20,37 5,22 5,10" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+          <circle cx="20" cy="20" r="5" fill="var(--accent)"/>
+          <line x1="20" y1="3" x2="20" y2="15" stroke="var(--accent)" stroke-width="1.2"/>
+          <line x1="20" y1="25" x2="20" y2="37" stroke="var(--accent)" stroke-width="1.2"/>
+        </svg>
+        <div>
+          <h1>SentinelAI<span class="accent-plus">+</span></h1>
+          <p class="login-sub">Self-Adaptive Explainable Intrusion Detection — Academic Prototype</p>
+        </div>
+      </div>
+      <form id="login-form" class="login-form">
+        <label>Email
+          <input type="email" id="login-email" autocomplete="username" value="admin@sentinel.ai" required />
+        </label>
+        <label>Password
+          <input type="password" id="login-password" autocomplete="current-password" required />
+        </label>
+        <div id="login-error" class="login-error" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      </form>
+      <p class="login-hint">Seeded demo account — the password is set in your <code>.env</code> (SEED_ADMIN_PASSWORD).</p>
+    </div>
+  </div>
+
+  <!-- ================= APP SHELL ================= -->
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <svg viewBox="0 0 40 40" class="brand-svg brand-svg-sm">
+          <polygon points="20,3 35,10 35,22 20,37 5,22 5,10" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+          <circle cx="20" cy="20" r="5" fill="var(--accent)"/>
+        </svg>
+        <span>SentinelAI<span class="accent-plus">+</span></span>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a href="#/overview" data-route="overview">Overview</a>
+        <a href="#/live" data-route="live">Live Monitoring</a>
+        <a href="#/threats" data-route="threats">Threats</a>
+        <a href="#/analytics" data-route="analytics">Analytics</a>
+        <a href="#/dtcl" data-route="dtcl">DTCL Engine</a>
+        <a href="#/dataset" data-route="dataset">Dataset / Demo Mode</a>
+        <a href="#/reports" data-route="reports">Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="ws-indicator" class="ws-indicator offline">
+          <span class="dot"></span> <span id="ws-label">Connecting…</span>
+        </div>
+        <div class="sidebar-user">
+          <span id="user-email">—</span>
+          <button id="logout-btn" class="btn-link">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div id="topbar-title" class="topbar-title">Overview</div>
+        <div id="data-source-badge" class="data-source-badge">DATA SOURCE: —</div>
+      </header>
+      <div id="view-root" class="view-root"></div>
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/state.js"></script>
+  <script src="/js/socket.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/pages/overview.js"></script>
+  <script src="/js/pages/live.js"></script>
+  <script src="/js/pages/threats.js"></script>
+  <script src="/js/pages/alertDetail.js"></script>
+  <script src="/js/pages/analytics.js"></script>
+  <script src="/js/pages/dtcl.js"></script>
+  <script src="/js/pages/dataset.js"></script>
+  <script src="/js/pages/reports.js"></script>
+  <script src="/js/router.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

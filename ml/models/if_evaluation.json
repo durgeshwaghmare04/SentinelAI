@@ -1,0 +1,11 @@
+{
+  "model_name": "isolation_forest",
+  "dataset_name": "sample_traffic.csv",
+  "n_train": 3750,
+  "n_test": 1250,
+  "contamination": 0.15,
+  "precision": 1.0,
+  "recall": 0.2102857142857143,
+  "f1_score": 0.34749763928234184,
+  "false_positive_rate": 0.0
+}

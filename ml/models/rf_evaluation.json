@@ -1,0 +1,116 @@
+{
+  "accuracy": 0.996,
+  "precision": 0.995993479752917,
+  "recall": 0.996,
+  "f1_score": 0.9959946309873314,
+  "confusion_matrix": {
+    "labels": [
+      "BENIGN",
+      "Botnet",
+      "Brute Force",
+      "DDoS",
+      "DoS",
+      "Infiltration",
+      "Port Scan",
+      "Web Attack"
+    ],
+    "matrix": [
+      [
+        373,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        125,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        125,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        125,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        125,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        125,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        125,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        122
+      ]
+    ]
+  },
+  "model_name": "random_forest",
+  "dataset_name": "sample_traffic.csv",
+  "n_train": 3750,
+  "n_test": 1250,
+  "feature_importances": {
+    "protocol_enc": 0.00532011235842393,
+    "source_port": 0.0008360852191151715,
+    "destination_port": 0.08840557301359327,
+    "packet_length": 0.1463289850593806,
+    "flow_duration": 0.11414677325622023,
+    "packet_count": 0.09261924483761394,
+    "byte_count": 0.17047926441437866,
+    "packet_rate": 0.20320919051798678,
+    "bytes_per_second": 0.16940740988475805,
+    "tcp_flags_enc": 0.009247361438529384
+  }
+}
